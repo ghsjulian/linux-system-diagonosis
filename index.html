@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>System Diagnostics</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --purple: #bc8cff;
+      --orange: #d29922;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --border: #30363d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      user-select: none;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      background: rgba(88, 166, 255, 0.15);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin: 20px 0 10px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .card.span-2 {
+      grid-column: span 2;
+    }
+
+    .card.span-3 {
+      grid-column: span 3;
+    }
+
+    .label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .val {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    .highlight-green {
+      color: var(--green);
+    }
+
+    .highlight-purple {
+      color: var(--purple);
+    }
+
+    .highlight-orange {
+      color: var(--orange);
+    }
+
+    /* Visual Bars */
+    .bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #21262d;
+      border-radius: 3px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+
+    .bar-green {
+      background: var(--green);
+    }
+
+    .bar-orange {
+      background: var(--orange);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>💻 System & Hardware Diagnostics</h1>
+    <span class="tag" id="userTag">Loading...</span>
+  </header>
+
+  <!-- 🔋 BATTERY SECTION -->
+  <div class="section-title">🔋 Battery Status</div>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Current Charge</div>
+      <div class="val highlight-green" id="batPercent">-</div>
+      <div class="bar-bg">
+        <div class="bar-fill bar-green" id="batBar"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">Charging Status</div>
+      <div class="val" id="batCharging">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Time Remaining</div>
+      <div class="val" id="batTime">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Battery Health</div>
+      <div class="val highlight-purple" id="batHealth">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Design Capacity</div>
+      <div class="val" id="batCapacity">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Current Charge Level</div>
+      <div class="val" id="batCurrent">-</div>
+    </div>
+  </div>
+
+  <!-- 🧠 RAM SECTION -->
+  <div class="section-title">🧠 Memory (RAM) Info</div>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Total RAM</div>
+      <div class="val" id="ramTotal">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Used RAM</div>
+      <div class="val highlight-orange" id="ramUsed">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Free RAM</div>
+      <div class="val highlight-green" id="ramFree">-</div>
+    </div>
+    <div class="card span-3">
+      <div class="label">Memory Usage Percentage</div>
+      <div class="bar-bg">
+        <div class="bar-fill bar-orange" id="ramBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 💽 SSD STORAGE SECTION -->
+  <div class="section-title">💽 SSD Storage Info</div>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Total Storage</div>
+      <div class="val" id="ssdTotal">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Used Storage</div>
+      <div class="val highlight-orange" id="ssdUsed">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Free Storage</div>
+      <div class="val highlight-green" id="ssdFree">-</div>
+    </div>
+    <div class="card span-3">
+      <div class="label">Storage Usage Percentage</div>
+      <div class="bar-bg">
+        <div class="bar-fill" id="ssdBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⚙️ CPU & SYSTEM INFO -->
+  <div class="section-title">⚙️ Processor & System Information</div>
+  <div class="grid">
+    <div class="card span-2">
+      <div class="label">CPU Model</div>
+      <div class="val highlight-green" id="cpuModel">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Total CPU Cores</div>
+      <div class="val" id="cpuCores">-</div>
+    </div>
+    <div class="card span-2">
+      <div class="label">OS & Version</div>
+      <div class="val" id="osDistro">-</div>
+    </div>
+    <div class="card">
+      <div class="label">Kernel & Architecture</div>
+      <div class="val" id="osKernel">-</div>
+    </div>
+  </div>
+
+  <script>
+    async function updateDashboard() {
+      if (!window.sysInfo) return;
+      const data = await window.sysInfo.getSystemMetrics();
+
+      // User & Host
+      document.getElementById('userTag').innerText = `${data.os.username}@${data.os.hostname}`;
+
+      // Battery
+      if (data.battery.hasBattery) {
+        document.getElementById('batPercent').innerText = data.battery.percent;
+        document.getElementById('batBar').style.width = data.battery.rawPercent + '%';
+        document.getElementById('batCharging').innerText = data.battery.isCharging ? '⚡ Charging' : '🔋 Discharging';
+        document.getElementById('batTime').innerText = data.battery.timeRemaining;
+        document.getElementById('batHealth').innerText = data.battery.health;
+        document.getElementById('batCapacity').innerText = data.battery.capacity;
+        document.getElementById('batCurrent').innerText = data.battery.currentCharge;
+      } else {
+        document.getElementById('batPercent').innerText = 'N/A (Desktop)';
+        document.getElementById('batCharging').innerText = 'AC Powered';
+        document.getElementById('batTime').innerText = 'N/A';
+        document.getElementById('batHealth').innerText = 'N/A';
+        document.getElementById('batCapacity').innerText = 'N/A';
+        document.getElementById('batCurrent').innerText = 'N/A';
+      }
+
+      // RAM
+      document.getElementById('ramTotal').innerText = data.ram.total;
+      document.getElementById('ramUsed').innerText = data.ram.used;
+      document.getElementById('ramFree').innerText = data.ram.free;
+      document.getElementById('ramBar').style.width = data.ram.percent + '%';
+
+      // SSD
+      document.getElementById('ssdTotal').innerText = data.ssd.total;
+      document.getElementById('ssdUsed').innerText = data.ssd.used;
+      document.getElementById('ssdFree').innerText = data.ssd.free;
+      document.getElementById('ssdBar').style.width = data.ssd.percent + '%';
+
+      // CPU & OS
+      document.getElementById('cpuModel').innerText = data.cpu.brand;
+      document.getElementById('cpuCores').innerText = `${data.cpu.cores} Cores (${data.cpu.physicalCores} Physical)`;
+      document.getElementById('osDistro').innerText = `${data.os.distro} (${data.os.release})`;
+      document.getElementById('osKernel').innerText = `${data.os.kernel} [${data.os.arch}]`;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateDashboard();
+      // Auto refresh live metrics every 3 seconds
+      setInterval(updateDashboard, 3000);
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "linux-system-monitor",
+  "productName": "Linux System Monitor",
+  "version": "1.0.0",
+  "description": "Custom system monitoring app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-forge package",
+    "make": "electron-forge make"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.11.2",
+    "@electron-forge/maker-deb": "^7.11.2",
+    "@electron-forge/maker-zip": "^7.11.2",
+    "electron": "^43.3.0"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "icon": "./linux",
+        "executableName": "linux-system-monitor"
+      },
+      "makers": [
+        {
+          "name": "@electron-forge/maker-zip",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "name": "@electron-forge/maker-deb",
+          "config": {
+            "options": {
+              "icon": "./linux.png"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "systeminformation": "^5.33.1"
+  }
+}
